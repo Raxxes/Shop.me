@@ -1,0 +1,42 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="admin-header">
+    <h2>All Users</h2>
+</div>
+
+<div style="background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--card-shadow); overflow-x: auto; padding: 1.5rem;">
+    <table class="admin-table" style="margin-top: 0;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Joined Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>#{{ user.id }}</td>
+                <td style="font-weight: 600;">{{ user.name }}</td>
+                <td>{{ user.email or '-' }}</td>
+                <td>{{ user.phone or '-' }}</td>
+                <td>
+                    <span class="badge {% if user.role == 'admin' %}badge-primary{% else %}badge-success{% endif %}">
+                        {{ user.role | upper }}
+                    </span>
+                </td>
+                <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="admin-header">
+    <h2>Admin Dashboard</h2>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <!-- Stat Cards -->
+    <div style="background: var(--surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--card-shadow); border-left: 4px solid var(--primary);">
+        <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Total Sales</div>
+        <div style="font-size: 1.8rem; font-weight: bold; margin-top: 0.5rem;">₹{{ '{:,.0f}'.format(total_sales) }}</div>
+    </div>
+    
+    <div style="background: var(--surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--card-shadow); border-left: 4px solid var(--success);">
+        <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Total Orders</div>
+        <div style="font-size: 1.8rem; font-weight: bold; margin-top: 0.5rem;">{{ total_orders }}</div>
+    </div>
+    
+    <div style="background: var(--surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--card-shadow); border-left: 4px solid var(--warning);">
+        <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Total Products</div>
+        <div style="font-size: 1.8rem; font-weight: bold; margin-top: 0.5rem;">{{ total_products }}</div>
+    </div>
+    
+    <div style="background: var(--surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--card-shadow); border-left: 4px solid var(--secondary);">
+        <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase;">Total Users</div>
+        <div style="font-size: 1.8rem; font-weight: bold; margin-top: 0.5rem;">{{ total_users }}</div>
+    </div>
+</div>
+
+<div style="background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--card-shadow); padding: 1.5rem;">
+    <h3 style="margin-bottom: 1rem;">Recent Orders</h3>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Payment Status</th>
+                <th>Amount</th>
+                <th>Order Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in recent_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.payment_method }}</td>
+                <td style="font-weight: bold;">₹{{ '{:,.0f}'.format(order.total_amount) }}</td>
+                <td><span class="badge {{ 'badge-success' if order.status == 'Delivered' else 'badge-warning' }}">{{ order.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center;">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

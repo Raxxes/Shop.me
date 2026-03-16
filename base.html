@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Shop.me</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+        
+        .admin-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Outfit', sans-serif;
+            padding: 0 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .admin-nav-item {
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .admin-nav-item:hover, .admin-nav-item.active {
+            background: rgba(40, 116, 240, 0.1);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+        
+        .admin-main {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem;
+            background: var(--bg);
+        }
+        
+        /* Admin Tables */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-top: 1rem;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .admin-table th {
+            background: rgba(0,0,0,0.02);
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        
+        .admin-table tr:hover {
+            background: rgba(0,0,0,0.01);
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-layout">
+    <div class="admin-sidebar">
+        <a href="{{ url_for('index') }}" class="admin-brand">Shop.me Admin</a>
+        
+        <div class="admin-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-item {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="{{ url_for('admin.products_list') }}" class="admin-nav-item {% if request.endpoint == 'admin.products_list' %}active{% endif %}">
+                <i class="fa-solid fa-box"></i> Products
+            </a>
+            <a href="{{ url_for('admin.manage_categories') }}" class="admin-nav-item {% if request.endpoint == 'admin.manage_categories' %}active{% endif %}">
+                <i class="fa-solid fa-tags"></i> Categories
+            </a>
+            <a href="{{ url_for('admin.orders_list') }}" class="admin-nav-item {% if request.endpoint == 'admin.orders_list' %}active{% endif %}">
+                <i class="fa-solid fa-truck"></i> Orders
+            </a>
+            <a href="{{ url_for('admin.users_list') }}" class="admin-nav-item {% if request.endpoint == 'admin.users_list' %}active{% endif %}">
+                <i class="fa-solid fa-users"></i> Users
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="admin-nav-item" style="margin-top: auto; color: var(--danger);">
+                <i class="fa-solid fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+    
+    <div class="admin-main">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+</body>
+</html>
